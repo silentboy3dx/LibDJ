@@ -1,0 +1,5 @@
+namespace LibDJ {
+
+void hello();
+
+}
