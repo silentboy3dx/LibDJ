@@ -7,7 +7,27 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 add_library(LibDJ STATIC
-       src/library.cpp
+		include/LibDJ/Events/PlayListLoadedEvent.hpp
+		include/LibDJ/Events/Dispatcher.hpp
+
+		include/LibDJ/Events/NewSongEvent.hpp
+		include/LibDJ/Events/Event.hpp
+
+		include/LibDJ/Client.hpp
+		include/LibDJ/Playlist.hpp
+
+
+		src/library.cpp
+        src/Events/Event.cpp
+
+		src/Events/Dispatcher.cpp
+
+		src/Events/PlaylistLoadedEvent.cpp
+		src/Events/NewSongEvent.cpp
+
+        src/Client.cpp
+		src/Playlist.cpp
+
 )
 
 if(WIN32)
@@ -20,10 +40,8 @@ endif()
 
 target_include_directories(${PROJECT_NAME}
 	PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/public>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:include>
-        PRIVATE
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/private>
 )
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC LIBOS_EXPORTS)
